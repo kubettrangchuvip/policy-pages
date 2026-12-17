@@ -101,6 +101,14 @@
   <p>By email: hamtech008@gmail.com</p>
   <p>By visiting this page on our website: https://ham-technology.blogspot.com/</p>
 </div>
-
+<script>
+(function(){
+  var c = window.__USER_COUNTRY__ || 'UNKNOWN';
+  var isVN = (c === 'VN');
+  var lang = document.documentElement.lang;
+  if (isVN && lang === 'en') location.href = '/policy-vi.html';
+  if (!isVN && lang === 'vi') location.href = '/policy-en.html';
+})();
+</script>
 </body>
 </html>
