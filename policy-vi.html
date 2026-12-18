@@ -17,12 +17,12 @@
   var isVN = (country === 'VN');
 var tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
 var vnTimezones = ["Asia/Ho_Chi_Minh", "Asia/Saigon"];
-var isVnTz = vnTimezones.indexOf(tz) !== -1;
-  if (isVnTz && isVN) {
-    window.location.replace('/policy-vi.html');
-  } else {
+  
+var offset = new Date().getTimezoneOffset(); 
+var isVnTz = (offset === -420);
+  if (!isVnTz || !isVN) {
     window.location.replace('/policy-en.html');
-  }
+  } 
 })();
 </script>
 </head>
