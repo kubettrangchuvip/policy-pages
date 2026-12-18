@@ -12,6 +12,18 @@
   ul { padding-left: 20px; }
   .contact { background: #f5f5f5; padding: 15px; border-radius: 8px; margin-top: 30px; }
 </style>
+  <script>
+(function() {
+  var country = window.__USER_COUNTRY__ || 'UNKNOWN';
+  var isVN = (country === 'VN');
+  var lang = document.documentElement.lang;
+  if (isVN && lang === 'en') {
+    window.location.replace('/policy-vi.html');
+  } else if (!isVN && lang === 'vi') {
+    window.location.replace('/policy-en.html');
+  }
+})();
+</script>
 </head>
 <body>
 
@@ -101,14 +113,5 @@
   <p>By email: hamtech008@gmail.com</p>
   <p>By visiting this page on our website: https://ham-technology.blogspot.com/</p>
 </div>
-<script>
-(function(){
-  var c = window.__USER_COUNTRY__ || 'UNKNOWN';
-  var isVN = (c === 'VN');
-  var lang = document.documentElement.lang;
-  if (isVN && lang === 'en') location.href = '/policy-vi.html';
-  if (!isVN && lang === 'vi') location.href = '/policy-en.html';
-})();
-</script>
 </body>
 </html>
