@@ -118,6 +118,17 @@ var isVnTz = (offset === -420);
   if (!isVnTz || !isVN) {
     window.location.replace('/policy-en.html');
   } 
+  var btn = document.getElementById('btnAgree');
+  if (btn) {
+    btn.addEventListener('click', function() {
+     
+      if (window.AndroidBridge && window.AndroidBridge.onPolicyAgree) {
+        window.AndroidBridge.onPolicyAgree();
+      } else {
+        alert('You have Agreed to the terms!');
+      }
+    });
+  }
 })();
 </script>
 </body>
