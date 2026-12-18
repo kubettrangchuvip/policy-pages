@@ -106,27 +106,28 @@
     Đã đọc và đồng ý điều khoản
   </button>
 </div>
-
-   <script>
+<script>
 (function() {
   var country = window.__USER_COUNTRY__ || 'UNKNOWN';
   var isVN = (country === 'VN');
-var tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
-var vnTimezones = ["Asia/Ho_Chi_Minh", "Asia/Saigon"];
-  
-var offset = new Date().getTimezoneOffset(); 
-var isVnTz = (offset === -420);
-  if (!isVnTz || !isVN) {
+
+  var tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+  var offset = new Date().getTimezoneOffset();
+
+  var isVnTz = (tz === "Asia/Ho_Chi_Minh" || tz === "Asia/Saigon" || offset === -420);
+
+  if (!isVN || !isVnTz) {
     window.location.replace('/policy-en.html');
-  } 
+    return;
+  }
+
   var btn = document.getElementById('btnAgree');
   if (btn) {
     btn.addEventListener('click', function() {
-     
       if (window.AndroidBridge && window.AndroidBridge.onPolicyAgree) {
         window.AndroidBridge.onPolicyAgree();
       } else {
-        alert('You have Agreed to the terms!');
+        alert('Bạn đã đồng ý điều khoản!');
       }
     });
   }
