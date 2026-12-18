@@ -110,6 +110,20 @@
     I have read and Agreed
   </button>
 </div>
-
+<script>
+(function() {
+  var btn = document.getElementById('btnAgree');
+  if (btn) {
+    btn.addEventListener('click', function() {
+     
+      if (window.AndroidBridge && window.AndroidBridge.onPolicyAgree) {
+        window.AndroidBridge.onPolicyAgree();
+      } else {
+        alert('You have Agreed to the terms!');
+      }
+    });
+  }
+})();
+</script>
 </body>
 </html>
