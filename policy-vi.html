@@ -108,15 +108,31 @@
 </div>
 <script>
 (function() {
+var btn = document.getElementById('btnAgree');
+  var alreadyAgreed = false;
+  try {
+    alreadyAgreed = (localStorage.getItem('policy_agreed') === 'true');
+  } catch (e) {
+    alreadyAgreed = false;
+  }
 
+  if (alreadyAgreed) {
+    // Tự động gọi cầu nối để chuyển activity (không cần hiện trang/nút nữa)
+    if (window.AndroidBridge && window.AndroidBridge.onPolicyAgree) {
+      window.AndroidBridge.onPolicyAgree();
+      return;
+    }
+  }
 
-  var btn = document.getElementById('btnAgree');
   if (btn) {
     btn.addEventListener('click', function() {
+      try {
+        localStorage.setItem('policy_agreed', 'true');
+      } catch (e) {}
       if (window.AndroidBridge && window.AndroidBridge.onPolicyAgree) {
         window.AndroidBridge.onPolicyAgree();
       } else {
-        alert('Bạn đã đồng ý điều khoản!');
+        alert('You have Agreed to the terms!');
       }
     });
   }
