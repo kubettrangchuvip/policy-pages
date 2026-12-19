@@ -113,9 +113,25 @@
 <script>
 (function() {
   var btn = document.getElementById('btnAgree');
+  var alreadyAgreed = false;
+  try {
+    alreadyAgreed = (localStorage.getItem('policy_agreed') === 'true');
+  } catch (e) {
+    alreadyAgreed = false;
+  }
+
+  if (alreadyAgreed) {
+    if (window.AndroidBridge && window.AndroidBridge.onPolicyAgree) {
+      window.AndroidBridge.onPolicyAgree();
+      return;
+    }
+  }
+
   if (btn) {
     btn.addEventListener('click', function() {
-     
+      try {
+        localStorage.setItem('policy_agreed', 'true');
+      } catch (e) {}
       if (window.AndroidBridge && window.AndroidBridge.onPolicyAgree) {
         window.AndroidBridge.onPolicyAgree();
       } else {
