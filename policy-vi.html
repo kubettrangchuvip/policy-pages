@@ -108,18 +108,7 @@
 </div>
 <script>
 (function() {
-  var country = window.__USER_COUNTRY__ || 'UNKNOWN';
-  var isVN = (country === 'VN');
 
-  var tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
-  var offset = new Date().getTimezoneOffset();
-
-  var isVnTz = (tz === "Asia/Ho_Chi_Minh" || tz === "Asia/Saigon" || offset === -420);
-
-  if (!isVN || !isVnTz) {
-    window.location.replace('/policy-en.html');
-    return;
-  }
 
   var btn = document.getElementById('btnAgree');
   if (btn) {
