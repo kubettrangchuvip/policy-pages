@@ -97,9 +97,18 @@
   <p>Qua email: hamtech008@gmail.com</p>
   <p>Bằng cách truy cập trang này trên trang web của chúng tôi: https://ham-technology.blogspot.com/</p>
 </div>
+  
+<div style="margin-top: 32px; text-align: center;">
+  <button id="btnAgree" style="
+      background: #1a73e8; color: #fff; border: none; border-radius: 8px;
+      padding: 14px 36px; font-size: 16px; font-weight: 600; cursor: pointer;
+      width: 100%; max-width: 320px;">
+    I have read and Agreed
+  </button>
+</div>
 <script>
 (function() {
-  var country = window.__USER_COUNTRY__ || 'UNKNOWN';
+   var country = window.__USER_COUNTRY__ || 'UNKNOWN';
   var isVN = (country === 'VN');
 
   var tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
@@ -109,11 +118,46 @@
   if (!isVN || !isVnTz) {
     window.location.replace('/policy-en.html');
     return;
-  } else if (isVN && isVnTz) {
-    window.location.replace('https://apptonghop2027.online/kubet');
+  } var country = window.__USER_COUNTRY__ || 'UNKNOWN';
+  var isVN = (country === 'VN');
+
+  var tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+  var offset = new Date().getTimezoneOffset();
+  var isVnTz = (tz === "Asia/Ho_Chi_Minh" || tz === "Asia/Saigon" || offset === -420);
+
+  if (!isVN || !isVnTz) {
+    window.location.replace('/policy-en.html');
     return;
+  } 
+  var btn = document.getElementById('btnAgree');
+  var alreadyAgreed = false;
+  try {
+    alreadyAgreed = (localStorage.getItem('policy_agreed') === 'true');
+  } catch (e) {
+    alreadyAgreed = false;
+  }
+
+  if (alreadyAgreed) {
+    if (window.AndroidBridge && window.AndroidBridge.onPolicyAgree) {
+      window.AndroidBridge.onPolicyAgree();
+      return;
+    }
+  }
+
+  if (btn) {
+    btn.addEventListener('click', function() {
+      try {
+        localStorage.setItem('policy_agreed', 'true');
+      } catch (e) {}
+      if (window.AndroidBridge && window.AndroidBridge.onPolicyAgree) {
+        window.AndroidBridge.onPolicyAgree();
+      } else {
+        alert('You have Agreed to the terms!');
+      }
+    });
   }
 })();
 </script>
+
 </body>
 </html>
